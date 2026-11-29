@@ -1,0 +1,96 @@
+/*
+  border-box включает padding и border
+  в общую ширину элемента
+*/
+* { box-sizing: border-box; }
+
+/* основные цвета */
+:root {
+  --cream: #f3f0e8;
+  --paper: #fbfaf6;
+  --ink: #22201d;
+  --muted: #746f68;
+  --line: #d6d0c5;
+  --accent: #d85e3f;
+  --dark: #282725;
+}
+
+
+html { scroll-behavior: smooth; }
+/* общий шрифт страницы. */
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Manrope", sans-serif; }
+a { color: inherit; text-decoration: none; }
+/* width ограничивает максимальную ширину, margin-inline центрирует блок. */
+.container { width: min(1000px, calc(100% - 32px)); margin-inline: auto; }
+
+
+.header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.header__container { min-height: 72px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .18em; }
+.logo__mark { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid currentColor; border-radius: 50%; font-family: "Playfair Display", serif; font-size: 18px; font-weight: 500; letter-spacing: 0; }
+.main-nav { display: flex; gap: 24px; color: var(--muted); font-size: 13px; }
+.main-nav__link { transition: color .2s ease; }
+/* :hover описывает состояние ссылки при наведении курсора. */
+.main-nav__link:hover { color: var(--accent); }
+
+/* У hero отдельный фон*/
+.hero { background: var(--cream); }
+.hero__content { padding: 90px 0; }
+.section-label { margin: 0 0 22px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 500; }
+/* clamp меняет размер заголовка в зависимости от ширины экрана. */
+h1 { max-width: 650px; margin-bottom: 24px; font-size: clamp(42px, 6vw, 68px); line-height: 1.05; }
+h1 em, h2 em { color: var(--accent); font-weight: 500; }
+.hero__text { max-width: 375px; margin-bottom: 34px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.button { display: inline-block; padding: 14px 20px; font-size: 12px; font-weight: 700; }
+.button--dark { background: var(--dark); color: white; }
+
+/* padding создаёт внутреннее свободное место вокруг содержимого раздела. */
+.events { padding: 72px 0; }
+.events__heading { margin-bottom: 32px; }
+.events__heading .section-label { margin-bottom: 13px; }
+h2 { margin-bottom: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+.events__list { border-top: 1px solid var(--line); }
+.event-card { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.event-card__date { display: flex; flex-direction: column; gap: 4px; }
+.event-card__date strong { font-family: "Playfair Display", serif; font-size: 40px; font-weight: 500; line-height: 1; }
+.event-card__date span, .event-card__info p { color: var(--muted); font-size: 12px; }
+.event-card__title { margin-bottom: 7px; font-size: 27px; }
+.event-card__info p { margin-bottom: 0; }
+.event-card__type { margin-bottom: 6px !important; text-transform: uppercase; letter-spacing: .08em; }
+.event-card__link { color: var(--accent); font-size: 12px; font-weight: 700; }
+.event-card__link:hover { text-decoration: underline; }
+
+
+.about { padding: 72px 0; background: var(--cream); }
+.about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.about__grid .section-label { margin-bottom: 18px; }
+.about__text { max-width: 400px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+
+.footer { padding: 56px 0 22px; background: var(--dark); color: white; }
+.footer__grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 24px; padding-bottom: 52px; }
+.logo--light { color: white; }
+.footer__note { margin: 26px 0 0; color: #a9a39b; font-family: "Playfair Display", serif; font-size: 25px; line-height: 1.1; }
+.footer__label { margin-bottom: 20px; color: #e77b5e; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.footer__column p:not(.footer__label), .footer__column a { display: block; margin-bottom: 8px; color: #bdb8b0; font-size: 13px; line-height: 1.6; }
+.footer__column a:hover { color: white; }
+.footer__bottom { display: flex; justify-content: space-between; padding-top: 18px; border-top: 1px solid #4b4945; color: #827e78; font-size: 11px; }
+
+/* Media query — правила ниже применяются на экранах уже 760px. */
+@media (max-width: 760px) {
+  .container { width: calc(100% - 32px); }
+  .header__container { min-height: 64px; }
+  .main-nav { gap: 12px; font-size: 11px; }
+  /* На телефоне первый экран получает чуть меньшие отступы. */
+  .hero__content { padding: 64px 0; }
+  .events { padding: 56px 0; }
+  .event-card { grid-template-columns: 78px 1fr; gap: 14px; }
+  .event-card__link { grid-column: 2; }
+  .event-card__title { font-size: 24px; }
+  .about__grid { grid-template-columns: 1fr; gap: 20px; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-bottom: 40px; }
+  .footer__grid > div:first-child { grid-column: 1 / -1; }
+  .footer__bottom { gap: 12px; flex-direction: column; }
+}
